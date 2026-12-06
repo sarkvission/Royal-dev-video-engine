@@ -610,8 +610,8 @@ export class RigSVG {
               <path id="${p}-taiNetR" d="M -1.8 -4.5 Q 3.2 -1 -0.8 4.5" stroke="${this.mau.daToi}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0"/></g>
             <g id="${p}-muG">${this.nv.mu(p, this.mau, this.nv)}${this._veMuMo(p)}</g>
             <g clip-path="url(#${p}-matClip)"><g id="${p}-ma">
-            <ellipse id="${p}-maL" cy="${this.nv.maY}" ry="${this.nv.maRong * 0.62}" fill="${this.mau.ma}" opacity=".55"/>
-            <ellipse id="${p}-maR" cy="${this.nv.maY}" ry="${this.nv.maRong * 0.62}" fill="${this.mau.ma}" opacity=".55"/>
+            <ellipse id="${p}-maL" cy="${this.nv.maY}" ry="${this.nv.maRong}" fill="${this.mau.ma}" opacity=".55"/>
+            <ellipse id="${p}-maR" cy="${this.nv.maY}" ry="${this.nv.maRong}" fill="${this.mau.ma}" opacity=".55"/>
             </g></g>
             </g>
             <g id="${p}-net">
@@ -999,7 +999,7 @@ export class RigSVG {
       e['ma' + ben].setAttribute('cx', lech + co * dau * nv.maX);
       e['ma' + ben].setAttribute('cy', nv.maY + pitchY);
       e['ma' + ben].setAttribute('rx', nv.maRong * co * (1 - xa * 0.25) * (1 + 0.6 * clamp(s.doMa, 0, 1)));
-      e['ma' + ben].setAttribute('ry', nv.maRong * 0.62 * (1 + 0.35 * clamp(s.doMa, 0, 1)));
+      e["ma" + ben].setAttribute("ry", nv.maRong * co * (1 - xa * 0.25) * (1 + 0.6 * clamp(s.doMa, 0, 1)));
       e['ma' + ben].setAttribute('opacity', (0.55 + 0.45 * clamp(s.doMa, 0, 1)).toFixed(3));     // ngượng: má đỏ đậm và lan rộng ra
     }
     if (e.nuocMat) {

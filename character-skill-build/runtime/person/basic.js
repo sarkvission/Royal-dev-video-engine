@@ -578,13 +578,25 @@ export default (RigSVG) => mix(RigSVG, class {
   wearSunglasses() {
     const t = this.tl(), s = this.s;
     t.set(s, { sun: 0, itemR: 1, tayR: 'nam' }, 0);
-    t.to(s, { batR: 104, cangR: 78, dauY: 2, duration: 0.5, ease: 'sine.inOut' }, 0.1);
-    t.to(s, { batR: 122, cangR: 102, dauY: 1, duration: 0.4, ease: 'sine.inOut' }, 0.62);
+    t.to(s, { batR: 96, cangR: 68, dauY: 2, duration: 0.5, ease: 'sine.inOut' }, 0.1);
+    t.to(s, { batR: 108, cangR: 88, dauY: 1, duration: 0.4, ease: 'sine.inOut' }, 0.62);
     t.to(s, { sun: 1, itemR: 0, duration: 0.1 }, 1.04);
     t.to(s, { batR: 118, cangR: 96, duration: 0.22, ease: 'sine.inOut' }, 1.16);
     t.to(s, { batR: 11, cangR: -17, dauY: 0, cuoi: 0.85, duration: 0.55, ease: 'sine.inOut' }, 1.42);
-    t.set(s, { tayR: 'relaxed' }, 1.85);
+    t.set(s, { tayR: 'mo', tayL: 'mo' }, 1.85);
     this._khep(t, 0.4, 2.0, { sun: 1, itemR: 0 });
+    return t;
+  }
+
+  /** CẦU HÔN: quỳ xuống một gối, tay phải đưa hoa hồng ra phía trước, mặt e thẹn, giữ một lúc rồi đứng dậy. */
+  propose() {
+    const t = this.tl(), s = this.s;
+    t.set(s, { itemR: 1, tayR: 'nam' }, 0);
+    t.to(s, { batR: 85, cangR: -3, aimR: 1, than: -2, cuoi: 0.85, dauY: 1.5, nhinX: 2.2, dau: 5, huong: 0.4, duration: 0.55, ease: 'sine.inOut' }, 0.1);
+    t.set(s, { cangR: 0 }, 0.7);
+    t.to(s, { dauY: 3.5, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.8);
+    t.to(s, { batR: 24, cangR: -70, aimR: 0, dauY: 0, duration: 0.6, ease: 'sine.inOut' }, 2.0);
+    this._khep(t, 0.4, 3.0, { itemR: 1 });
     return t;
   }
 
