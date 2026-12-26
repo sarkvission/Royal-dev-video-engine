@@ -80,5 +80,7 @@ import karryprop1w from './karryprop1w.js';
 import larryprop1w from './larryprop1w.js';
 import karry from './karry.js';
 import guideuncle from './guideuncle.js';
+import kisan from './kisan.js';
+import mantri from './mantri.js';
 
-export default [receptionist, barista, granny, grandpa, clerk, girl, boy, manager, owner_woman, owner_man, mother, pharmacist, larry, larryh1, larryh2, larryh3, larryh4, larryh5, larryh6, larryh7, larryh8, larryh9, larryhero1, larryhero2, larryhero3, larryhero4, larryhero5, larrysp1, larrysp2, larrysp3, larrysp4, larrysp5, larrysp6, larrysp7, larrysp8, larrysp9, larrysp10, larrymb1, larrymb2, larrymb3, larryref1, larryref2, larryuser1, larryprop1, larryprop2, larryprop3, larryprop4, larryprop1w, larryprop5, karry, karrybeauty1, karryh1, karryh2, karryh3, karryh4, karryh5, karryh6, karryh7, karryh8, karryh9, karryh10, karryh11, karryprop1, karryprop1w, karryprop2, karryprop3, karryprop4, karryprop5, guideuncle];
+export default [receptionist, barista, granny, grandpa, clerk, girl, boy, manager, owner_woman, owner_man, mother, pharmacist, larry, larryh1, larryh2, larryh3, larryh4, larryh5, larryh6, larryh7, larryh8, larryh9, larryhero1, larryhero2, larryhero3, larryhero4, larryhero5, larrysp1, larrysp2, larrysp3, larrysp4, larrysp5, larrysp6, larrysp7, larrysp8, larrysp9, larrysp10, larrymb1, larrymb2, larrymb3, larryref1, larryref2, larryuser1, larryprop1, larryprop2, larryprop3, larryprop4, larryprop1w, larryprop5, karry, karrybeauty1, karryh1, karryh2, karryh3, karryh4, karryh5, karryh6, karryh7, karryh8, karryh9, karryh10, karryh11, karryprop1, karryprop1w, karryprop2, karryprop3, karryprop4, karryprop5, guideuncle, kisan, mantri];

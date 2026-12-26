@@ -80,9 +80,10 @@ def build_layers(st):
     script, shows, sky_ops, stage_set, voices, width = st.take('script', 'shows', 'sky_ops', 'stage_set', 'voices', 'width')
     preset = scene.get('background', {}).get('preset')
     animated = scene.get('background', {}).get('animated')
+    video_bg = scene.get('background', {}).get('video')
     if preset is not None and preset not in PRESETS: fail(f'background.preset must be one of {", ".join(PRESETS)} — got {js(preset)}')
     if animated is not None and animated not in ANIMATED_BACKGROUNDS: fail(f'background.animated must be one of {", ".join(ANIMATED_BACKGROUNDS)} — got {js(animated)}')
-    if sum(bool(scene.get('background', {}).get(key)) for key in ('preset', 'image', 'animated')) > 1: fail('background: give only one of "preset", "image" or "animated"')
+    if sum(bool(scene.get('background', {}).get(key)) for key in ('preset', 'image', 'animated', 'video')) > 1: fail('background: give only one of "preset", "image", "animated" or "video"')
     background = dict({'wall': '#1f4a5c', 'wallDark': '#0c1c26', 'floor': '#0f2a38', 'floorHeight': round(height * (0.176 if width >= height else 0.26 if scene.get('layout') == 'presenter' else 0.34))}, **scene.get('background', {}))        # khung dọc: nền đứng cao hơn, vì phần đáy bị giao diện ứng dụng che
     ground = round(background['floorHeight'] * 0.5)         # bàn chân đứng ở giữa dải sàn
     layers, style, body, setup = [], [], [], []
@@ -263,18 +264,35 @@ def build_layers(st):
                                   "    const BG_DUR = Math.max(1, tl.duration());\n"
                                   "    const bgKey = (sel, prop, vals) => { const d = BG_DUR / Math.max(1, vals.length - 1); gsap.set(sel, { transformOrigin: '50% 90%' }); tl.to(sel, { keyframes: vals.slice(1).map((v) => ({ [prop]: v, duration: d })), ease: 'sine.inOut' }, 0); };\n"
                                   + "\n".join(motion_lines) + "\n")
+    elif video_bg:
+        # Video background: clip ke frames nikaal kar timeline ke saath loop chalaye jate hain (start/end same frame = seamless loop).
+        source = os.path.join(base, video_bg)
+        if not os.path.isfile(source): fail(f'background.video not found: {video_bg} (looked in {base})')
+        frames_dir = os.path.join(out, 'bgframes')
+        os.makedirs(frames_dir, exist_ok=True)
+        import subprocess as _sp
+        _sp.run(['ffmpeg', '-y', '-v', 'error', '-i', source, '-vf', f'fps=12,scale={width}:-2', os.path.join(frames_dir, 'f%04d.jpg')], check=True)
+        frame_names = sorted(f for f in os.listdir(frames_dir) if f.endswith('.jpg'))
+        if not frame_names: fail(f'background.video: no frames extracted from {video_bg}')
+        clip('wall', f'position: absolute; inset: 0; background: {background["wallDark"]} url("bgframes/{frame_names[0]}") center / cover no-repeat;'); layers.append('#wall')
+        background_motion_code = ("\n    // Video background: frames loop on the main timeline.\n"
+                                  f"    const BG_FRAMES = {js(frame_names)};\n"
+                                  "    BG_FRAMES.forEach((n) => { const im = new Image(); im.src = 'bgframes/' + n; });\n"
+                                  "    const bgProxy = { p: 0 }; let bgIdx = -1;\n"
+                                  "    tl.to(bgProxy, { p: 1, duration: Math.max(1, tl.duration()), ease: 'none', onUpdate: () => { const i = Math.floor(tl.time() * 12) % BG_FRAMES.length; if (i !== bgIdx) { bgIdx = i; document.getElementById('wall').style.backgroundImage = `url('bgframes/${BG_FRAMES[i]}')`; } } }, 0);\n")
     elif picture:
         source = os.path.join(base, picture)
         if not os.path.isfile(source): fail(f'background.image not found: {picture} (looked in {base})')
         if os.path.abspath(source) != os.path.abspath(os.path.join(out, os.path.basename(picture))): shutil.copy(source, os.path.join(out, os.path.basename(picture)))
         clip('wall', f'position: absolute; inset: 0; background: {background["wallDark"]} url("{os.path.basename(picture)}") center / cover no-repeat;'); layers.append('#wall')
+
     elif preset:
         clip('wall', f'position: absolute; inset: 0; background: {PRESETS[preset]["wallDark"]} url("{_svg(" ".join(PRESETS[preset]["svg"].split()))}") center bottom / cover no-repeat;'); layers.append('#wall')
     else:
         clip('wall', f'position: absolute; inset: 0; background: linear-gradient(165deg, {background["wall"]} 0%, {background["wallDark"]} 72%);'); layers.append('#wall')
     if preset:
         background['floor'] = scene.get('background', {}).get('floor', PRESETS[preset]['floor'])
-    if stage_set is None and layout != 'split' and ((not picture and not animated) or 'floor' in scene.get('background', {})):
+    if stage_set is None and layout != 'split' and ((not picture and not animated and not video_bg) or 'floor' in scene.get('background', {})):
         clip('floor', f'position: absolute; left: 0; right: 0; bottom: 0; height: {background["floorHeight"]}px; background: {background["floor"]};'); layers.append('#floor')
     for prop in [item for item in props if not item['front']]:
         clip(prop['element'], f'position: absolute; left: {prop["left"]:.0f}px; bottom: {ground}px; height: {prop["host_height"]:.0f}px;'); layers.append('#' + prop['element'])
@@ -310,14 +328,14 @@ def build_layers(st):
         lines_of = lambda text, px: max(1, -(-len(text) * px * (0.5 if px == title_px else 0.43) // panel_w))
         # Chữ của vùng nội dung: sáng trên nền tối (tường màu trơn mặc định, ảnh nền), TỐI trên các phông dựng sẵn
         # (đều là tường sáng) — `hyperframes check` đo độ tương phản và đòi ít nhất 3:1.
-        ink = 'color: #16303a;' if preset or picture or animated else 'color: #f5f8fa; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);'
+        ink = 'color: #16303a;' if preset or picture or animated or video_bg else 'color: #f5f8fa; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);'
         style.append(f'  .show {{ position: absolute; left: {panel_x}px; width: {panel_w}px; margin: 0; {ink} font-family: system-ui, sans-serif; }}')
         style.append(f'  .show-title {{ font-weight: 800; font-size: {title_px}px; line-height: 1.15; }}')
         style.append(f'  .show-bullet {{ font-weight: 600; font-size: {bullet_px}px; line-height: 1.3; padding-left: 1.1em; text-indent: -1.1em; box-sizing: border-box; }}')
         style.append('  .show-image { object-fit: contain; object-position: left top; border-radius: 14px; }')
         # Trên phông dựng sẵn hoặc ảnh nền, chữ nằm trên một TẤM THẺ sáng mờ — không thì chữ đè lên tranh treo tường,
         # cửa sổ… của phông. Thẻ là một clip phẳng riêng, có mặt suốt cảnh.
-        if preset or picture or animated:
+        if preset or picture or animated or video_bg:
             pad = round(min(width, height) * 0.035)
             clip('panel', f'position: absolute; left: {panel_x - pad}px; top: {panel_y - pad}px; width: {panel_w + 2 * pad}px; height: {panel_bottom - panel_y + 2 * pad}px; '
                           'border-radius: 22px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);')

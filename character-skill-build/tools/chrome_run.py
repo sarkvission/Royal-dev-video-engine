@@ -96,7 +96,7 @@ def launch(chrome_bin, profile):
     # acting_check chụp — không có cờ thì "socket.timeout", có cờ thì xong bình thường).
     endpoint, chrome = None, None
     for attempt in range(3):
-        chrome = subprocess.Popen([chrome_bin, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+        chrome = subprocess.Popen([chrome_bin, '--headless', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
                                    *AWAKE, '--remote-debugging-port=0', f'--user-data-dir={profile}', 'about:blank'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         said, started = b'', time.time()
