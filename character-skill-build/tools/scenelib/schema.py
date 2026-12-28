@@ -27,7 +27,7 @@ TURN_KEYS = ('who', 'say', 'audio', 'dur', 'do', 'shot', 'mood', 'show', 'voice'
 MARKS = ('!', '?', 'heart', 'zzz', 'sweat', 'anger', 'music', 'dizzy')         # runtime/marks.js
 SHOW_KEYS = ('title', 'bullets', 'image')
 PET_MOODS = ('happy', 'excited', 'sad', 'scared', 'angry', 'curious', 'guilty', 'pain', 'sleepy')      # RigThu.EXPRESSIONS
-MOODS = ('happy', 'sad', 'surprised', 'angry', 'thinking', 'laughing', 'worried', 'confused', 'tired', 'crying', 'embarrassed', 'sleepy', 'shocked', 'scared', 'excited', 'proud', 'shy', 'curious', 'relieved', 'determined', 'bored', 'dizzy', 'sick', 'jealous')
+MOODS = ('happy', 'sad', 'surprised', 'angry', 'thinking', 'laughing', 'worried', 'confused', 'tired', 'crying', 'embarrassed', 'sleepy', 'shocked', 'scared', 'excited', 'proud', 'shy', 'curious', 'relieved', 'determined', 'bored', 'dizzy', 'sick', 'jealous', 'wink', 'smirk', 'grin', 'giggle', 'bellyLaugh', 'gasp', 'jawDrop', 'eyeRoll', 'sideEye', 'raisedBrow', 'squint', 'slowBlink', 'yawn', 'sneeze', 'cough', 'hiccup', 'hungry', 'yummy', 'disgust', 'pain', 'headache', 'fever', 'freezing', 'sweating', 'inLove', 'starStruck', 'moneyEyes', 'greedy', 'sneaky', 'guilty', 'puppyEyes', 'pleading', 'pout', 'sulk', 'grumpy', 'furious', 'nervous', 'panic', 'sigh', 'calm', 'zen', 'focused', 'tongueOut', 'idea', 'forgetful', 'remembering', 'listening', 'whisper', 'shouting', 'singing', 'whistling', 'blowKiss', 'chew', 'sip', 'snore', 'dreaming', 'waking', 'freeze', 'blushDeep', 'confident', 'cool', 'trembling', 'sobbing', 'tearySmile', 'bittersweet', 'nostalgic', 'hopeful', 'disappointed', 'frustrated', 'annoyed', 'sarcastic', 'unimpressed', 'impressed', 'amazed', 'peek', 'suspicious', 'detective', 'cheeky', 'mischievous', 'innocent', 'daydream', 'overwhelmed', 'determinedSmile', 'grateful', 'apologetic', 'victorious')
 BACKGROUND_KEYS = ('wall', 'wallDark', 'floor', 'floorHeight', 'image', 'preset', 'animated', 'video')
 # BỐI CẢNH 3D ("set"): phòng dựng bằng mặt phẳng, máy quay đổi góc theo từng lượt ("view"). Xem runtime/set3d.js.
 SET_KEYS = ('sky', 'room', 'boxes', 'panels', 'cutouts', 'camera', 'origin', 'preset', 'light', 'lamps', 'shading', 'lens', 'grain')
@@ -45,7 +45,7 @@ ITEM_KINDS = ('cup', 'clipboard', 'phone', 'syringe', 'pills', 'leash', 'bag')
 # ĐỢT 39 A — QUẦY THU NGÂN & QUẦY CÀ PHÊ: quét QR / quẹt thẻ (cần một đế thanh toán `paystand` trên quầy — cảnh dựng sẵn tự thêm), thối tiền, đóng
 # dấu thẻ (đưa cho người kia nếu có đích), rót đồ uống, lau quầy. `giveChange` / `stampCard` với đích là bước HAI NGƯỜI (như đưa túi thuốc): người
 # kia nhận (`takeChange` / `takeCard`) cùng lúc, có sẵn món đồ đang cất.
-ITEM_KINDS = ITEM_KINDS + ('card', 'stampcard', 'cash')
+ITEM_KINDS = ITEM_KINDS + ('card', 'stampcard', 'cash', 'rose', 'mic', 'cricketBat')
 ITEM_KINDS = ITEM_KINDS + ('carrier',)          # đợt 50 C: lồng vận chuyển xách ở quai
 ITEM_KINDS = ITEM_KINDS + ('toy', 'bowl')            # đợt 42 E: quả bóng đồ chơi, bát ăn — `pickUp` nhặt lên, người kia `take` (holds + holdsHidden)
 ITEM_KINDS = ITEM_KINDS + ('foodBag', 'treatBox', 'can')      # đợt 50 B: món hàng của cửa hàng thú cưng (takeFromShelf, scanBarcode)

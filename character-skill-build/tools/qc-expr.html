@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8"><title>Expr QC</title>
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<body style="margin:0;background:#f4efe4;display:flex;flex-wrap:wrap;font:600 14px system-ui;color:#333">
+<script type="module">
+import { createCharacter, seed, list } from '../runtime/index.js';
+seed(1);
+const q=new URLSearchParams(location.search);
+const who=q.get('who')||'larry';
+const names=list().expressions;
+const from=+(q.get('from')||0), to=+(q.get('to')||names.length);
+for(const name of names.slice(from,to)){
+  const box=document.createElement('div');box.style.cssText='width:240px;height:280px;position:relative;overflow:hidden;outline:1px solid #ddd2ba;background:#fffdf6';
+  const host=document.createElement('div');host.style.cssText='width:100%;height:248px;transform:scale(1.9) translateY(-58px);transform-origin:top center';box.appendChild(host);document.body.appendChild(box);
+  try{ const c=createCharacter(host,{id:who}); const t=c.rig.express(name,1.6); t.progress(0.45); c.rig.apDung(); }catch(e){ host.textContent='ERR '+e.message; }
+  const cap=document.createElement('span');cap.textContent=name;cap.style.cssText='position:absolute;left:0;right:0;bottom:6px;text-align:center;background:#fffdf6';box.appendChild(cap);
+}
+document.title='DONE';
+</script>

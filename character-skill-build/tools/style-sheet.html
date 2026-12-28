@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8"><title>Style QC</title>
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<body style="margin:0;background:#f4efe4;display:flex;flex-wrap:wrap;font:600 15px system-ui;color:#333">
+<script type="module">
+import { createCharacter, seed } from '../runtime/index.js';
+seed(1);
+const q=new URLSearchParams(location.search);
+const ids=q.get('ids').split(',');
+const cols=parseInt(q.get('cols')||'6');
+for(const id of ids){
+  const box=document.createElement('div');box.style.cssText=`width:${Math.floor(1800/cols)}px;height:470px;position:relative;overflow:hidden;outline:1px solid #ddd2ba;background:#fffdf6`;
+  const host=document.createElement('div');host.style.cssText='width:470px;height:470px;margin:-25px 0 0 -85px';box.appendChild(host);document.body.appendChild(box);
+  try{ createCharacter(host,{id}).rig.render(); }catch(e){ host.textContent='ERR '+e.message; }
+  const cap=document.createElement('span');cap.textContent=id;cap.style.cssText='position:absolute;left:0;right:0;bottom:6px;text-align:center;background:#fffdf6';box.appendChild(cap);
+}
+document.title='DONE';
+</script>

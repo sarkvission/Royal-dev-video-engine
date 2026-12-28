@@ -16,7 +16,7 @@ import { dangKyDau, KIT } from './characters.js';
 import { createProp, PROP_KINDS } from './props.js';
 import { child, teen, adult, tall, stocky } from './bodies.js';
 import { crop, sidePart, bob, long, ponytail, bun, pigtails, curly, spiky, tufts, bald } from './hair.js';
-import { roundGlasses, shortBeard, moustache, wrinkles, apronBib, cup, clipboard, phone, syringe, pills, leash, bag } from './parts.js';
+import { roundGlasses, shortBeard, moustache, wrinkles, apronBib, cup, clipboard, phone, syringe, pills, leash, bag, sunglasses, rose, mic, cricketBat } from './parts.js';
 // đợt 39 A: thẻ ngân hàng, thẻ tích điểm, xấp tiền
 import { card, stampcard, cash } from './parts.js';
 // đợt 42 E: quả bóng đồ chơi, bát ăn (nhặt dưới sàn lên — `pickUp`)
@@ -93,7 +93,7 @@ export const kit = {
   nameTag: KIT.theTen, pawPrint: KIT.dauChan, stethoscope: KIT.ongNgheVatCo,
   bodies: { child, teen, adult, tall, stocky },
   hair: { crop, sidePart, bob, long, ponytail, bun, pigtails, curly, spiky, tufts, bald },
-  parts: { roundGlasses, shortBeard, moustache, wrinkles, apronBib, cup, clipboard, phone, syringe, pills, leash, bag },
+  parts: { roundGlasses, shortBeard, moustache, wrinkles, apronBib, cup, clipboard, phone, syringe, pills, leash, bag, sunglasses, rose, mic, cricketBat },
   partsOf(id) {
     if (!RigSVG.NHAN_VAT[id]) throw new Error(`[character] partsOf("${id}"): no such character (available: ${Object.keys(RigSVG.NHAN_VAT).join(', ')})`);
     return definitionToPublic(RigSVG.NHAN_VAT[id]);
@@ -255,7 +255,7 @@ export function applyConfig(rig, config) {
 }
 
 // Món đồ có sẵn để cho nhân vật cầm bằng tên: createCharacter(host, { id, items: { R: 'cup' } }).
-const ITEMS = { cup, clipboard, phone, syringe, pills, leash, bag };
+const ITEMS = { cup, clipboard, phone, syringe, pills, leash, bag, rose, mic, cricketBat };
 Object.assign(ITEMS, { card, stampcard, cash });       // đợt 39 A
 Object.assign(kit.parts, { card, stampcard, cash });       // đợt 39 A: thẻ ngân hàng, thẻ tích điểm, xấp tiền (cũng là `kit.parts`)
 Object.assign(ITEMS, { toy: toy42e, bowl: bowl42e }); Object.assign(kit.parts, { toy: toy42e, bowl: bowl42e });       // đợt 42 E: `items: { R: 'toy' }` — đồ `pickUp` nhặt lên, `take` nhận

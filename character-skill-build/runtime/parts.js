@@ -302,3 +302,42 @@ export function carrier50c(c, { color = '#5bb5a2', width, height, door = 'right'
   return `
         <g data-carrier-item50c=""><g data-carrier50c="1" data-w="${g.w}" data-h="${g.h}" data-door="${g.door}"><g data-carrier-back50c="">${carrierBackSvg50c(g, { dark })}</g><g data-carrier-slot50c=""></g><g data-carrier-front50c="">${carrierFrontSvg50c(g, { color, dark })}</g></g>${grip ? gripFingers(c, { reach: 13, from: -7 }) : ''}</g>`;
 }
+
+/** Sunglasses (Style/Prop, Larry IP): faceExtras slot, id `<p>-sunglasses`, sun channel se show/hide. */
+export function sunglasses(p, c) {
+  return `<g id="${p}-sunglasses" opacity="0">
+    <path d="M -40 -7 L -48 -11 M 40 -7 L 48 -11" stroke="#14181f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M -40 -9 Q -20 -13 -4 -9 L -6 6 Q -7 13 -16 13 Q -34 13 -38 3 Q -41 -3 -40 -9 Z" fill="#141c28"/>
+    <path d="M 40 -9 Q 20 -13 4 -9 L 6 6 Q 7 13 16 13 Q 34 13 38 3 Q 41 -3 40 -9 Z" fill="#141c28"/>
+    <path d="M -4 -8 Q 0 -10 4 -8" stroke="#14181f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M -34 -6 l 10 12 M 8 -6 l 10 12" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+    <path d="M -40 -9 Q -20 -13 -4 -9 M 4 -9 Q 20 -13 40 -9" stroke="#f2b33d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+/** Rose held item: items { R: 'rose' }. */
+export function rose(c) {
+  return `<g transform="translate(0 6) rotate(18)">
+    <path d="M 0 26 Q 2 8 0 -8" stroke="#2e7d46" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 1 12 Q 12 8 14 0 Q 4 0 1 12 Z" fill="#3f9e5c"/>
+    <circle cx="0" cy="-16" r="10" fill="#d6455a"/>
+    <path d="M -7 -18 Q 0 -24 7 -18 Q 4 -11 -2 -12 Q -8 -13 -7 -18 Z" fill="#ef7285"/>
+    <path d="M -3 -17 Q 1 -20 4 -16" stroke="#a82c40" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>${gripFingers(c, { reach: 17 })}`;
+}
+/** Microphone held item: items { R: 'mic' }. */
+export function mic(c) {
+  return `<g transform="translate(0 4) rotate(24)">
+    <rect x="-3.5" y="-2" width="7" height="30" rx="3" fill="#2b3442"/>
+    <circle cx="0" cy="-13" r="11" fill="#46536a"/>
+    <path d="M -10 -16 H 10 M -11 -11 H 11 M -9 -6 H 9" stroke="#232b38" stroke-width="1.6"/>
+    <rect x="-3.5" y="2" width="7" height="4" fill="#f2b33d"/>
+  </g>${gripFingers(c, { reach: 20 })}`;
+}
+/** Cricket bat held item: items { R: 'cricketBat' }. */
+export function cricketBat(c) {
+  return `<g transform="translate(0 2) rotate(32)">
+    <rect x="-2.5" y="-22" width="5" height="24" rx="2" fill="#39445a"/>
+    <path d="M -7 0 L 7 0 L 9 42 Q 9 48 0 48 Q -9 48 -9 42 Z" fill="#e8c890" stroke="#c49a58" stroke-width="1.6"/>
+    <path d="M 0 2 V 44" stroke="#c49a58" stroke-width="1.4"/>
+  </g>${gripFingers(c, { reach: 18, from: -8 })}`;
+}

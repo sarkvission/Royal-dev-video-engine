@@ -11,6 +11,7 @@ export default {
     ...kit.outfits.dress,
     ...kit.bodies.child,
     name: 'Girl',
+    faceExtras: (p, c) => kit.parts.sunglasses(p, c),
     hair: kit.hair.pigtails(),
     colors: {
       ...base.colors,

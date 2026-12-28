@@ -23,6 +23,11 @@ import { MARKS, freshMark, attachMark, drawMark, markTweens, markOff } from './m
 import { attachShade } from './shading.js';
 import { leash } from './parts.js';
 import basic from './person/basic.js';
+import style from './person/style.js';
+import batch200 from './person/batch200.js';
+import batch300 from './person/batch300.js';
+import batch400 from './person/batch400.js';
+import batch500 from './person/batch500.js';
 import counter from './person/counter.js';
 import presenter from './person/presenter.js';
 import motion from './person/motion.js';
@@ -2199,5 +2204,5 @@ export class RigSVG {
 // Mỗi nhóm động tác tự khai các động tác nó thêm vào danh sách nào và trạng thái nào `_khep` phải giữ (runtime/mix.js).
 // THỨ TỰ cài là thứ tự của các danh sách — nhóm mới thêm vào CUỐI.
 for (const install of [basic, counter, presenter, motion, gestures, care, treatment, lookCarry, pairs, floor, stance, speech, cage, grooming,
-                       exam, leashWalk, shop, feeding, phone, cuddle52, desk54]) install(RigSVG);
+                       exam, leashWalk, shop, feeding, phone, cuddle52, desk54, style, batch200, batch300, batch400, batch500]) install(RigSVG);
 export { veKhuonMat, beRongTaiY, veChanMay };

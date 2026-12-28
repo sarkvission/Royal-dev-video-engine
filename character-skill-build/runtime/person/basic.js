@@ -454,6 +454,92 @@ export default (RigSVG) => mix(RigSVG, class {
     dizzy:     { cuoi: -0.3, mieng: 0.25, chum: 0.3, mayL: 0.6, mayR: -0.3, matY: 0.4, dau: -9, dauX: 3, nhinX: 1, nhinY: -0.5 },  // chóng mặt: đầu lắc, mày lệch
     sick:      { cuoi: -0.5, mieng: 0.1, mayL: 0.5, mayR: 0.5, matY: 0.5, dau: 4, dauY: 4, vai: 4, moHoi: 1 },    // ốm: mặt phờ, mồ hôi
     jealous:   { cuoi: -0.35, mieng: 0.05, mayL: -0.5, mayR: -0.5, matY: 0.3, dau: -5, nhinX: -2.2, nhinY: 0.3 },  // ghen: liếc ngang, mày cau
+    wink:      { cuoi: 0.75, mieng: 0.15, mayL: 0.5, mayR: 0.2, nhayR: 0.95, dau: -4, dauY: -1 },
+    smirk:     { cuoi: 0.55, mieng: 0.02, mayL: 0.35, mayR: -0.25, matY: 0.3, dau: 4, nhinX: 1.2, nhinY: 0.4 },
+    grin:      { cuoi: 1, mieng: 0.35, mayL: 0.65, mayR: 0.65, matY: 0.35, dau: -3, dauY: -2, vai: -2 },
+    giggle:    { cuoi: 0.9, mieng: 0.45, mayL: 0.7, mayR: 0.7, matY: 0.55, dau: 5, dauY: 1, doMa: 0.5, vai: -2 },
+    bellyLaugh:{ cuoi: 1, mieng: 1, mayL: 0.8, mayR: 0.8, matY: 0.85, dau: -7, dauY: -4, vai: -3, than: -1.5 },
+    gasp:      { cuoi: 0, mieng: 0.55, chum: 0.85, mayL: 1, mayR: 1, matY: -0.18, dauY: -3, vai: -4 },
+    jawDrop:   { cuoi: -0.45, mieng: 1, chum: 0.35, mayL: 0.9, mayR: 0.9, matY: -0.15, dauY: 3, vai: -2 },
+    eyeRoll:   { cuoi: -0.3, mieng: 0.08, mayL: 0.6, mayR: 0.6, matY: 0.08, dau: -6, dauY: -3, nhinX: 1.8, nhinY: -3 },
+    sideEye:   { cuoi: -0.15, mieng: 0.02, mayL: -0.35, mayR: 0.4, matY: 0.35, dau: 4, dauX: 2, nhinX: -3, nhinY: 0.2 },
+    raisedBrow:{ cuoi: 0.3, mieng: 0.05, mayL: 1, mayR: 0.15, matY: -0.05, dau: -4, nhinX: 0.8 },
+    squint:    { cuoi: -0.05, mieng: 0.02, mayL: -0.45, mayR: -0.45, matY: 0.62, dauY: 2, than: 1.2 },
+    slowBlink: { cuoi: 0.4, mieng: 0.02, mayL: 0.25, mayR: 0.25, matY: 0.8, dau: 2, dauY: 2, vai: 2 },
+    yawn:      { cuoi: 0, mieng: 0.95, chum: 0.4, mayL: 0.3, mayR: 0.3, matY: 0.85, dau: -4, dauY: -3, vai: -3 },
+    sneeze:    { cuoi: -0.3, mieng: 0.6, chum: 0.3, mayL: -0.5, mayR: -0.5, matY: 0.95, dauY: 6, than: 2, vai: 2 },
+    cough:     { cuoi: -0.35, mieng: 0.45, chum: 0.55, mayL: -0.3, mayR: -0.3, matY: 0.7, dauY: 5, than: 1.8, vai: 2 },
+    hiccup:    { cuoi: 0.1, mieng: 0.35, chum: 0.8, mayL: 0.8, mayR: 0.8, matY: -0.1, dauY: -3, vai: -5 },
+    hungry:    { cuoi: -0.2, mieng: 0.3, chum: 0.4, mayL: 0.85, mayR: 0.85, matY: 0.2, dauY: 3, nhinY: 1.4, vai: 3 },
+    yummy:     { cuoi: 0.95, mieng: 0.4, chum: 0.35, mayL: 0.6, mayR: 0.6, matY: 0.75, dau: -4, dauY: -2, doMa: 0.7 },
+    disgust:   { cuoi: -0.85, mieng: 0.25, chum: 0.2, mayL: -0.7, mayR: -0.7, matY: 0.45, dau: -6, dauX: -3, nhinX: -1.8, than: -1 },
+    pain:      { cuoi: -0.8, mieng: 0.35, chum: 0.3, mayL: -0.8, mayR: -0.8, matY: 0.8, dau: 6, dauY: 4, vai: -4, moHoi: 0.7 },
+    headache:  { cuoi: -0.55, mieng: 0.05, mayL: -0.6, mayR: -0.6, matY: 0.65, dau: 7, dauY: 6, vai: 3, than: 1 },
+    fever:     { cuoi: -0.45, mieng: 0.3, chum: 0.3, mayL: 0.4, mayR: 0.4, matY: 0.6, dauY: 5, doMa: 1, moHoi: 1, vai: 4 },
+    freezing:  { cuoi: -0.5, mieng: 0.15, chum: 0.5, mayL: 0.7, mayR: 0.7, matY: 0.4, dauY: 4, vai: -6, than: 1.5 },
+    sweating:  { cuoi: -0.3, mieng: 0.4, chum: 0.25, mayL: 0.5, mayR: 0.5, matY: 0.35, dauY: 3, doMa: 0.8, moHoi: 1, vai: 2 },
+    inLove:    { cuoi: 0.9, mieng: 0.25, chum: 0.3, mayL: 0.7, mayR: 0.7, matY: 0.45, dau: 6, dauY: 1, doMa: 1, nhinY: -0.5 },
+    starStruck:{ cuoi: 0.85, mieng: 0.55, chum: 0.5, mayL: 1, mayR: 1, matY: -0.2, dau: -5, dauY: -3, vai: -3, doMa: 0.6 },
+    moneyEyes: { cuoi: 0.85, mieng: 0.4, mayL: 0.85, mayR: 0.85, matY: -0.18, dauY: 3, nhinY: 2, than: 1.2 },
+    greedy:    { cuoi: 0.65, mieng: 0.35, chum: 0.3, mayL: -0.4, mayR: -0.4, matY: 0.35, dauY: 3, nhinY: 1.6, than: 1.8, vai: -2 },
+    sneaky:    { cuoi: 0.6, mieng: 0.05, mayL: -0.35, mayR: 0.3, matY: 0.5, dau: 5, nhinX: 2.2, nhinY: 0.3, than: 1 },
+    guilty:    { cuoi: -0.4, mieng: 0.08, chum: 0.4, mayL: 0.9, mayR: 0.9, matY: 0.35, dauY: 7, nhinX: -1.6, nhinY: 1.8, vai: 4, moHoi: 0.6 },
+    puppyEyes: { cuoi: -0.15, mieng: 0.1, chum: 0.45, mayL: 1, mayR: 1, matY: -0.22, dau: 7, dauY: 2, nhinY: -1, vai: 2 },
+    pleading:  { cuoi: -0.3, mieng: 0.2, chum: 0.6, mayL: 1, mayR: 1, matY: -0.15, dauY: 1, nhinY: -1.2, vai: -3, than: 1 },
+    pout:      { cuoi: -0.6, mieng: 0.3, chum: 1, mayL: 0.55, mayR: 0.55, matY: 0.3, dauY: 3, nhinX: 1.4, nhinY: 0.8 },
+    sulk:      { cuoi: -0.7, mieng: 0, chum: 0.5, mayL: -0.3, mayR: -0.3, matY: 0.45, dau: -8, dauX: -4, dauY: 4, nhinX: -2, vai: 4 },
+    grumpy:    { cuoi: -0.65, mieng: 0.02, mayL: -0.85, mayR: -0.85, matY: 0.4, dauY: 3, nhinY: 0.6, than: 1, vai: 2 },
+    furious:   { cuoi: -0.75, mieng: 0.5, chum: 0.1, mayL: -1, mayR: -1, matY: 0.3, dauY: 3, than: 2.2, vai: -4, doMa: 0.9 },
+    nervous:   { cuoi: 0.15, mieng: 0.18, chum: 0.5, mayL: 0.95, mayR: 0.95, matY: 0.15, dau: 3, nhinX: 1.8, moHoi: 1, vai: -3 },
+    panic:     { cuoi: -0.4, mieng: 0.75, chum: 0.4, mayL: 1, mayR: 1, matY: -0.22, dauY: -2, moHoi: 1, vai: -6 },
+    sigh:      { cuoi: -0.1, mieng: 0.35, chum: 0.55, mayL: 0.3, mayR: 0.3, matY: 0.7, dauY: 4, vai: 4 },
+    calm:      { cuoi: 0.55, mieng: 0.02, mayL: 0.3, mayR: 0.3, matY: 0.4, dau: 2, dauY: 1, vai: 2 },
+    zen:       { cuoi: 0.45, mieng: 0, mayL: 0.2, mayR: 0.2, matY: 0.95, dauY: 2, vai: 3, than: 0.5 },
+    focused:   { cuoi: 0.05, mieng: 0.02, chum: 0.35, mayL: -0.55, mayR: -0.55, matY: 0.25, dauY: 3, than: 1.4 },
+    tongueOut: { cuoi: 0.9, mieng: 0.95, chum: 0.15, mayL: 0.5, mayR: 0.5, matY: 0.55, dau: 6, dauY: 1 },
+    idea:      { cuoi: 0.85, mieng: 0.5, chum: 0.6, mayL: 1, mayR: 1, matY: -0.18, dau: -6, dauY: -3, nhinY: -1.6, vai: -3 },
+    forgetful: { cuoi: -0.05, mieng: 0.2, chum: 0.45, mayL: 0.8, mayR: 0.3, matY: 0.2, dau: -7, nhinX: -1.8, nhinY: -1.4 },
+    remembering:{ cuoi: 0.6, mieng: 0.3, chum: 0.4, mayL: 0.9, mayR: 0.9, matY: -0.1, dau: -4, dauY: -2, nhinY: -1 },
+    listening: { cuoi: 0.35, mieng: 0.02, mayL: 0.55, mayR: 0.55, matY: 0.1, dau: -9, dauX: 3, nhinX: 2, vai: -1 },
+    whisper:   { cuoi: 0.4, mieng: 0.25, chum: 0.85, mayL: 0.6, mayR: 0.6, matY: 0.35, dau: 8, dauX: 3, nhinX: 2, than: 1.2 },
+    shouting:  { cuoi: -0.3, mieng: 1, chum: 0.1, mayL: -0.7, mayR: -0.7, matY: 0.35, dauY: -2, than: 2, vai: -3, doMa: 0.5 },
+    singing:   { cuoi: 0.9, mieng: 0.8, chum: 0.35, mayL: 0.7, mayR: 0.7, matY: 0.8, dau: -6, dauY: -3, vai: -2 },
+    whistling: { cuoi: 0.2, mieng: 0.5, chum: 1, mayL: 0.45, mayR: 0.45, matY: 0.4, dau: -4, nhinX: 1.2, nhinY: -0.8 },
+    blowKiss:  { cuoi: 0.45, mieng: 0.5, chum: 1, mayL: 0.6, mayR: 0.6, matY: 0.7, dau: 5, doMa: 0.8 },
+    chew:      { cuoi: 0.5, mieng: 0.4, chum: 0.45, mayL: 0.4, mayR: 0.4, matY: 0.5, dauY: 2, doMa: 0.5 },
+    sip:       { cuoi: 0.2, mieng: 0.5, chum: 1, mayL: 0.35, mayR: 0.35, matY: 0.65, dauY: -2 },
+    snore:     { cuoi: 0.15, mieng: 0.55, chum: 0.5, mayL: 0.1, mayR: 0.1, matY: 1, dau: 8, dauY: 6, vai: 3 },
+    dreaming:  { cuoi: 0.65, mieng: 0.08, mayL: 0.35, mayR: 0.35, matY: 0.9, dau: 6, dauY: 3, doMa: 0.6, vai: 2 },
+    waking:    { cuoi: 0.2, mieng: 0.7, chum: 0.35, mayL: 0.5, mayR: 0.5, matY: 0.55, dau: -5, dauY: -4, vai: -5 },
+    freeze:    { cuoi: 0, mieng: 0.4, chum: 0.7, mayL: 1, mayR: 1, matY: -0.2, dauY: -1, vai: -5, than: -0.5 },
+    blushDeep: { cuoi: 0.55, mieng: 0.12, chum: 0.5, mayL: 0.8, mayR: 0.8, matY: 0.5, dauY: 6, nhinX: 1.8, nhinY: 1.6, doMa: 1, moHoi: 0.8 },
+    confident: { cuoi: 0.7, mieng: 0.08, mayL: 0.25, mayR: 0.25, matY: 0.2, dau: -3, dauY: -3, than: -1.2, vai: -2 },
+    cool:      { cuoi: 0.6, mieng: 0.05, mayL: 0.3, mayR: 0.3, matY: 0.25, dau: -4, dauY: -2, sun: 1, than: -0.8 },
+    trembling: { cuoi: -0.6, mieng: 0.3, chum: 0.6, mayL: 1, mayR: 1, matY: 0.1, dauY: 3, moHoi: 1, vai: -6, than: 1 },
+    sobbing:   { cuoi: -1, mieng: 0.65, chum: 0.25, mayL: 1, mayR: 1, matY: 0.85, dauY: 7, khoc: 1, vai: 4, than: 1.2 },
+    tearySmile:{ cuoi: 0.65, mieng: 0.2, mayL: 0.85, mayR: 0.85, matY: 0.4, dau: 4, dauY: 2, khoc: 0.8, doMa: 0.5 },
+    bittersweet:{ cuoi: 0.35, mieng: 0.05, mayL: 0.8, mayR: 0.8, matY: 0.45, dau: 5, dauY: 3, nhinY: 1, khoc: 0.4 },
+    nostalgic: { cuoi: 0.55, mieng: 0.05, mayL: 0.6, mayR: 0.6, matY: 0.55, dau: -5, nhinX: -1.6, nhinY: -1.2, vai: 2 },
+    hopeful:   { cuoi: 0.6, mieng: 0.15, chum: 0.3, mayL: 0.9, mayR: 0.9, matY: -0.12, dauY: -2, nhinY: -1.4, vai: -2 },
+    disappointed:{ cuoi: -0.75, mieng: 0.05, mayL: 0.7, mayR: 0.7, matY: 0.5, dauY: 7, nhinY: 1.8, vai: 5, than: 1 },
+    frustrated:{ cuoi: -0.6, mieng: 0.3, chum: 0.2, mayL: -0.85, mayR: -0.85, matY: 0.65, dauY: 4, moHoi: 0.7, vai: -3 },
+    annoyed:   { cuoi: -0.45, mieng: 0.02, mayL: -0.6, mayR: -0.2, matY: 0.45, dau: 4, nhinX: -2, nhinY: 0.4 },
+    sarcastic: { cuoi: 0.45, mieng: 0.08, mayL: 0.9, mayR: -0.3, matY: 0.4, dau: 6, nhinX: 1.6, nhinY: 0.6 },
+    unimpressed:{ cuoi: -0.3, mieng: 0, mayL: 0.05, mayR: 0.05, matY: 0.6, dau: 2, dauY: 2, nhinX: 1.2, vai: 3 },
+    impressed: { cuoi: 0.75, mieng: 0.45, chum: 0.6, mayL: 1, mayR: 1, matY: -0.15, dau: -4, dauY: -2, vai: -2 },
+    amazed:    { cuoi: 0.7, mieng: 0.8, chum: 0.55, mayL: 1, mayR: 1, matY: -0.22, dau: -5, dauY: -3, vai: -4 },
+    peek:      { cuoi: 0.3, mieng: 0.1, chum: 0.5, mayL: 0.85, mayR: 0.85, matY: 0.15, dau: -10, dauX: 4, nhinX: 2.4, than: 1 },
+    suspicious:{ cuoi: -0.2, mieng: 0.02, chum: 0.4, mayL: -0.55, mayR: 0.45, matY: 0.55, dau: 5, nhinX: -2.2, nhinY: 0.3 },
+    detective: { cuoi: 0.1, mieng: 0.02, chum: 0.45, mayL: -0.5, mayR: -0.5, matY: 0.5, dauY: 3, nhinX: 1.4, than: 1.6 },
+    cheeky:    { cuoi: 0.85, mieng: 0.25, mayL: 0.6, mayR: 0.2, nhayL: 0.9, dau: 6, doMa: 0.6 },
+    mischievous:{ cuoi: 0.75, mieng: 0.3, chum: 0.3, mayL: -0.4, mayR: 0.5, matY: 0.4, dau: 5, nhinX: 1.8, than: 0.8 },
+    innocent:  { cuoi: 0.5, mieng: 0.08, chum: 0.4, mayL: 0.95, mayR: 0.95, matY: -0.15, dau: 6, dauY: 1, doMa: 0.7 },
+    daydream:  { cuoi: 0.6, mieng: 0.12, chum: 0.35, mayL: 0.45, mayR: 0.45, matY: 0.5, dau: -6, nhinX: -1.4, nhinY: -1.8, vai: 2 },
+    overwhelmed:{ cuoi: -0.35, mieng: 0.45, chum: 0.4, mayL: 1, mayR: 1, matY: 0.3, dauY: 5, moHoi: 1, vai: 4 },
+    determinedSmile:{ cuoi: 0.55, mieng: 0.05, mayL: -0.65, mayR: -0.65, matY: 0.2, dauY: 1, than: 1.2 },
+    grateful:  { cuoi: 0.8, mieng: 0.2, mayL: 0.75, mayR: 0.75, matY: 0.6, dau: 5, dauY: 3, doMa: 0.6, vai: 1 },
+    apologetic:{ cuoi: -0.25, mieng: 0.12, chum: 0.55, mayL: 0.95, mayR: 0.95, matY: 0.4, dauY: 6, nhinY: 1.4, vai: 3, moHoi: 0.5 },
+    victorious:{ cuoi: 1, mieng: 0.75, mayL: 0.85, mayR: 0.85, matY: 0.3, dau: -6, dauY: -4, vai: -5, than: -1.5 },
   };
 
   /**
@@ -519,6 +605,37 @@ export default (RigSVG) => mix(RigSVG, class {
       t.to(s, { than: 1.5, duration: 0.3, ease: 'power2.out' }, 0);
     } else if (name === 'curious') {                          // tò mò: chúi đầu về phía trước
       t.to(s, { dauY: -2, than: 1.2, duration: 0.4, ease: 'power2.out' }, 0);
+    }
+    // Naye expression groups: body bhi act kare, sirf face mask na lage.
+    const bounce = ['giggle','bellyLaugh','grin','victorious','idea','amazed','impressed','starStruck'];
+    const tremble = ['freezing','trembling','panic','nervous','overwhelmed'];
+    const sighG = ['sigh','calm','zen','dreaming','nostalgic','grateful','slowBlink'];
+    const shakeG = ['disgust','eyeRoll','annoyed','unimpressed','sulk'];
+    if (bounce.includes(name)) {
+      const beats = Math.max(1, 2 * Math.round(hold / 0.3) - 1);
+      t.to(s, { dauY: face.dauY + 6, vai: (face.vai || 0) + 5, tho: 1, duration: 0.13, ease: 'sine.inOut', yoyo: true, repeat: beats }, into);
+      if (standing) t.to(s, { y: -5, duration: 0.13, ease: 'sine.inOut', yoyo: true, repeat: beats }, into);
+    } else if (tremble.includes(name)) {
+      if (standing) t.to(s, { y: -3, duration: 0.08, ease: 'sine.inOut', yoyo: true, repeat: Math.max(3, Math.round(hold / 0.16)) }, into);
+      for (const side of free) { t.set(s, { ['tay' + side]: 'mo' }, 0.05); arm(side, 20, -65, 0.05, 0.3); }
+    } else if (sighG.includes(name)) {
+      t.to(s, { tho: 1, duration: 0.5, ease: 'sine.inOut' }, 0).to(s, { tho: 0, vai: (face.vai || 0) + 1, duration: 0.7, ease: 'sine.inOut' }, 0.5);
+    } else if (shakeG.includes(name)) {
+      t.to(s, { dau: face.dau + 7, dauX: (face.dauX || 0) - 3, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 3 }, into);
+    } else if (['sobbing','tearySmile','bittersweet'].includes(name)) {
+      const sobs = Math.max(2, Math.round(hold / 0.45));
+      for (let n = 0; n < sobs; n++) t.to(s, { vai: (face.vai || 0) - 4, dauY: face.dauY - 2, duration: 0.14, ease: 'power2.out' }, into + n * 0.45).to(s, { vai: face.vai || 0, dauY: face.dauY, duration: 0.3, ease: 'sine.inOut' }, into + n * 0.45 + 0.14);
+      t.fromTo(s, { khocY: 0 }, { khocY: 1, duration: Math.max(0.6, hold * 0.8), ease: 'power1.in', immediateRender: false }, into);
+    } else if (['yawn','waking','snore'].includes(name)) {
+      t.to(s, { mieng: 1, chum: 0.45, matY: 1, tho: 1, dauY: face.dauY - 6, vai: (face.vai || 0) - 4, duration: 0.45, ease: 'sine.inOut' }, into)
+       .to(s, { mieng: face.mieng, chum: face.chum || 0, matY: face.matY, tho: 0, dauY: face.dauY, vai: face.vai || 0, duration: 0.45, ease: 'sine.inOut' }, into + 1.55);
+    } else if (['sneeze','cough'].includes(name)) {
+      t.to(s, { dauY: face.dauY + 8, than: 2.5, duration: 0.16, ease: 'power2.in', yoyo: true, repeat: 3 }, into);
+    } else if (['furious','shouting','grumpy','frustrated'].includes(name)) {
+      for (const side of free) { t.set(s, { ['tay' + side]: 'nam' }, 0.1); arm(side, 16, -8, 0, 0.3); }
+      t.to(s, { vai: -3, duration: 0.3, ease: 'power2.out' }, 0);
+    } else if (['confident','cool','proudChin'].includes(name)) {
+      for (const side of free) arm(side, 24, -52, 0.05, 0.4);
     }
     if (name === 'laughing') {
       // Rung người vì cười: vai và đầu nảy theo nhịp, thân ngả nhẹ ra sau. Bản trước chỉ nảy 4 đơn vị — đo trên phim

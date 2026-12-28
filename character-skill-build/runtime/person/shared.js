@@ -28,7 +28,7 @@ const NGHI = Object.freeze({
   matY: 0, nhinX: 0, nhinY: 0,
   mayL: 0, mayR: 0, mieng: 0, chum: 0, cuoi: 0.35,
   itemL: 1, itemR: 1,      // độ hiện của đồ vật cầm ở tay trái / phải (0 = cất đi)
-  sun: 1,                  // độ hiện của kính râm trên mặt (wearSunglasses: 0 lúc chưa đeo)
+  sun: 0,                  // độ hiện của kính râm trên mặt (wearSunglasses: 0 lúc chưa đeo)
   itemTiltL: 0, itemTiltR: 0,   // độ nghiêng thêm của đồ vật về phía mặt (độ) — nghiêng cốc khi uống
   itemZoomL: 1, itemZoomR: 1,   // món đồ phóng to quanh lòng bàn tay — giơ điện thoại khoe màn hình cho người xem đọc được
   itemBackL: 0, itemBackR: 0,

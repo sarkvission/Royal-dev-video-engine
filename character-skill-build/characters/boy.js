@@ -9,6 +9,7 @@ export default {
     ...kit.outfits.hoodie,
     ...kit.bodies.child,
     name: 'Boy',
+    faceExtras: (p, c) => kit.parts.sunglasses(p, c),
     hat: () => '',
     hair: kit.hair.spiky(),
     colors: {
