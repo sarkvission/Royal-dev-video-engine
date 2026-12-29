@@ -16,7 +16,7 @@ export const DEFINITION_KEYS = {
   accessories: 'phuKien', shoulderAccessories: 'phuKienTren', shoes: 'giay',
   // công tắc
   longSleeves: 'tayDai', backSkullColor: 'mauSoSau', backHair: 'backHair', stoop: 'stoop', skirt: 'skirt',
-  heldItemL: 'heldItemL', heldItemR: 'heldItemR', badgeText: 'huyHieu', extrasFollowEyes: 'netTheoMat',
+  heldItemL: 'heldItemL', heldItemR: 'heldItemR', badgeText: 'huyHieu', extrasFollowEyes: 'netTheoMat', naturalLegs: 'naturalLegs',
   outlineWidth: 'vienRong',
   // tỉ lệ
   headSize: 'coDau', neckDrop: 'dauLech', torsoScale: 'coThan', legScale: 'coChan', torsoWidth: 'torsoWidth',

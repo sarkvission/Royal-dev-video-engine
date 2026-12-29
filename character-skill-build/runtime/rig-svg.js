@@ -250,7 +250,7 @@ export class RigSVG {
           <path d="M -4.6 3 Q -9.6 8 -7.4 17.5" stroke="${da}" stroke-width="5.6" stroke-linecap="round" fill="none"/>
           <path d="M -4.4 12 Q -3.6 15.5 -5.6 18.6" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"/>
         </g>
-        <g data-tay="xoe">
+        <g data-tay="xoe" opacity="0">
           <!-- Lòng bàn tay hẹp ở cổ tay, rộng dần tới gốc ngón; ngón cái là một khối RIÊNG chĩa chéo ra ngoài. -->
           <path d="M -6.5 -3 Q -10.5 3 -9.6 14 L 9.6 13 Q 10.5 3 6.5 -3 Q 0 -5 -6.5 -3 Z" fill="${da}"/>
           <rect x="-12.2" y="0" width="6.2" height="16" rx="3.1" fill="${da}" transform="rotate(44 -9 3)"/>
@@ -258,10 +258,10 @@ export class RigSVG {
           ${ke(-4.9, -4.5)}${ke(-0.1, 0.2)}${ke(4.7, 5.2)}
           <path d="M -8.5 6 Q -3 9.5 3 7" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".35"/>
         </g>
-        <g data-tay="nam">${nam}</g>
+        <g data-tay="nam" opacity="0">${nam}</g>
         <!-- ĐỢT 39 B. SUỴT: nắm tay nhìn nghiêng, NGÓN TRỎ dựng thẳng (viền mảnh, tách khỏi nắm tay) — vẽ đứng thẳng như 'cai'.
              \`data-tip39\`: chỗ ngón trỏ đặt lên môi (đo, không vẽ). -->
-        <g data-tay="suyt">
+        <g data-tay="suyt" opacity="0">
           <rect x="-2.9" y="-23" width="5.8" height="28" rx="2.9" fill="${da}" stroke="${toi}" stroke-width=".9"/>
           <rect x="-8.5" y="-0.5" width="17" height="20" rx="7" fill="${da}"/>
           <path d="M -7.5 5.5 Q 0 7.5 7.5 5 M -7.5 10.5 Q 0 12.5 7.5 10 M -7.5 15 Q 0 16.5 7 14.5" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".5"/>
@@ -270,7 +270,7 @@ export class RigSVG {
         </g>
         <!-- ĐỢT 39 B. RA DẤU OK: ngón cái và ngón trỏ khép thành VÒNG TRÒN (lỗ giữa để trống), ba ngón còn lại giơ xoè — vẽ đứng thẳng.
              \`data-tip39\`: tâm vòng tròn. -->
-        <g data-tay="ok">
+        <g data-tay="ok" opacity="0">
           ${[[1.6, 2, 24], [6, 12, 22], [9.6, 22, 18.5]].map(([x, turn, h]) => `<rect x="${x - 2.7}" y="${-17 + (24 - h)}" width="5.4" height="${h}" rx="2.7" fill="${da}" stroke="${toi}" stroke-width=".9" transform="rotate(${turn} ${x} 7)"/>`).join('')}
           <circle cx="-5.5" cy="-4" r="8.6" fill="none" stroke="${toi}" stroke-width=".9"/>
           <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="${da}"/>
@@ -281,14 +281,14 @@ export class RigSVG {
         </g>
         <!-- ĐỢT 39 B. BÀN TAY DUỖI THẲNG, bốn ngón khép sát (chào kiểu quân đội; che trán): một lưỡi dài, ngón cái ép dọc mép trong.
              Đi theo cẳng tay như 'xoe'. \`data-tip39\`: đầu các ngón (chạm chân mày khi chào). -->
-        <g data-tay="chao">
+        <g data-tay="chao" opacity="0">
           <path d="M -7 -3 Q -9.8 8 -8.6 19 L -8 31 Q -7.4 36.5 -3 36.5 L 3.6 36.8 Q 8 36.6 8.2 31.5 L 8.6 18 Q 9.8 6 7 -3 Q 0 -5 -7 -3 Z" fill="${da}"/>
           <path d="M -3.9 19 V 35 M 0.2 19.5 V 35.8 M 4.3 19 V 35" stroke="${toi}" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
           <path d="M -6.2 3 Q -10.6 9 -9.4 18" stroke="${da}" stroke-width="5.4" stroke-linecap="round" fill="none"/>
           <path d="M -6.6 10 Q -7.6 14 -6.8 17.5" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".4"/>
           <circle data-tip39="1" cx="0" cy="35" r="0.6" fill="none"/>
         </g>
-        <g data-tay="cai">
+        <g data-tay="cai" opacity="0">
           <!-- Vẽ trong hệ ĐỨNG THẲNG quanh lòng bàn tay (0, 9): apDung xoay cả nhóm cho ngón cái luôn chỉ lên trời.
                Nắm tay nhìn từ phía mu: bốn ngón cuộn là bốn dải NGANG, ngón cái mọc lên từ mép trên, lệch về phía thân. -->
           <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="${da}" transform="rotate(-8 -1 2)"/>
@@ -296,10 +296,10 @@ export class RigSVG {
           <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="${toi}" stroke-width="1" stroke-linecap="round" opacity=".5"/>
           <path d="M -5.2 -1 Q -6 3 -3.4 6" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".45"/>
         </g>
-        <g data-tay="chi">${nam}
+        <g data-tay="chi" opacity="0">${nam}
           <rect x="-3.5" y="15" width="7" height="23" rx="3.5" fill="${da}"/>
         </g>
-        ${[1, 2, 3].map((count) => `<g data-tay="${['mot', 'hai', 'ba'][count - 1]}">
+        ${[1, 2, 3].map((count) => `<g data-tay="${['mot', 'hai', 'ba'][count - 1]}" opacity="0">
           <!-- ĐẾM NGÓN: vẽ trong hệ ĐỨNG THẲNG như 'cai' (apDung xoay cho ngón chỉ lên trời). Mỗi ngón có VIỀN MẢNH và xoè
                ra quanh gốc bàn tay — không viền thì hai, ba ngón dính thành một khối. Ngón cái gập ngang lòng bàn tay. -->
           ${[[0], [-11, 11], [-17, 0, 17]][count - 1].map((turn, n) => `<rect x="-2.7" y="${-18 + (turn === 0 && count === 3 ? -1.5 : 0)}" width="5.4" height="24" rx="2.7" fill="${da}" stroke="${toi}" stroke-width=".9" transform="rotate(${turn} 0 7)"/>`).join('')}
@@ -307,7 +307,7 @@ export class RigSVG {
           <path d="M -9 7 Q -1 9.5 7 5.5" stroke="${da}" stroke-width="5.4" stroke-linecap="round" fill="none"/>
           <path d="M -8 10.5 Q -1 12.5 6 9.5" stroke="${toi}" stroke-width="1" stroke-linecap="round" fill="none" opacity=".55"/>
         </g>`).join('')}
-        <g data-tay="xuong">
+        <g data-tay="xuong" opacity="0">
           <!-- NGÓN CÁI CHĨA XUỐNG: đúng hình 'cai' lật ngược quanh lòng bàn tay (apDung giữ nó đứng thẳng như 'cai'). -->
           <g transform="rotate(180 0 9)">
             <rect x="-4.6" y="-13" width="8.6" height="20" rx="4.3" fill="${da}" transform="rotate(-8 -1 2)"/>
@@ -315,7 +315,7 @@ export class RigSVG {
             <path d="M -1 4 L 9.5 4 M -2 9 L 10 9 M -1 14 L 9.5 14" stroke="${toi}" stroke-width="1" stroke-linecap="round" opacity=".5"/>
           </g>
         </g>
-        <g data-tay="tim">
+        <g data-tay="tim" opacity="0">
           <!-- BẮN TIM: nắm tay, ngón cái và ngón trỏ bắt chéo ở đỉnh (có viền mảnh cho hai ngón tách nhau), một trái tim
                đỏ bật ra phía trên (độ lớn theo kênh heart). Vẽ đứng thẳng như 'cai'. -->
           <rect x="-10.5" y="-0.5" width="21" height="20" rx="7.5" fill="${da}"/>
@@ -473,15 +473,26 @@ export class RigSVG {
 
   _chan(ben) {
     const p = this.id, V = this._V();
+    // naturalLegs (user approved 2026-12-29): pair khambe jaisa rectangle nahi —
+    // thigh halki chaudi, ghutne par natural curve, pindli ka soft ubhaar, ankle
+    // ki taraf halka taper, pant hem jute par natural gira. Pant par sirf 2-3
+    // halke mark kul (dono pair ek-ek chhoti crease + ek ghutne fold), zyada
+    // lakeer wala look bilkul nahi. Pairon ke beech thoda gap legGap se aata hai.
+    const nat = this.nv.naturalLegs, q = this.mau.quan, mark = chinhSang(q, -0.32);
+    const thigh = nat
+      ? `<path d="M -13 -6 Q -14.5 26 -12 ${DAI.dui - 14} Q -12 ${DAI.dui + 2} -4 ${DAI.dui + 3} L 5 ${DAI.dui + 3} Q 12.5 ${DAI.dui + 1} 12.5 ${DAI.dui - 16} Q 14 24 13 -6 Q 0 -11 -13 -6 Z" fill="${q}"/><path d="M ${ben === 'L' ? -3 : 3} 18 Q ${ben === 'L' ? -1.5 : 1.5} 34 ${ben === 'L' ? -2.5 : 2.5} 48" fill="none" stroke="${mark}" stroke-width="1.7" stroke-linecap="round" opacity=".38"/>`
+      : `<rect x="-13" y="-6" width="26" height="${DAI.dui + 8}" rx="12" fill="${q}"/>`;
+    const shin = nat
+      ? `<circle cx="0" cy="0" r="11" fill="${q}"/><path d="M -11 -2 Q -12.5 22 -10.5 42 Q -9.5 60 -10 ${DAI.ong - 4} Q -10 ${DAI.ong + 2} -4 ${DAI.ong + 2} L 5 ${DAI.ong + 2} Q 10.5 ${DAI.ong + 1} 10 ${DAI.ong - 6} Q 9 58 10.5 40 Q 12 20 11 -2 Q 0 -7 -11 -2 Z" fill="${q}"/>${ben === 'R' ? `<path d="M -6 10 Q 0 14 6 10" fill="none" stroke="${mark}" stroke-width="1.7" stroke-linecap="round" opacity=".38"/>` : ''}`
+      : `<circle cx="0" cy="0" r="11" fill="${q}"/><rect x="-11" y="-2" width="22" height="${DAI.ong + 2}" rx="10" fill="${q}"/>`;
     return `
       <g id="${p}-chan${ben}"${V}>
         <g id="${p}-duiHinh${ben}">
-          <rect x="-13" y="-6" width="26" height="${DAI.dui + 8}" rx="12" fill="${this.mau.quan}"/>
+          ${thigh}
         </g>
         <g id="${p}-ong${ben}">
           <g id="${p}-ongHinh${ben}">
-            <circle cx="0" cy="0" r="11" fill="${this.mau.quan}"/>
-            <rect x="-11" y="-2" width="22" height="${DAI.ong + 2}" rx="10" fill="${this.mau.quan}"/>
+            ${shin}
           </g>
           <g id="${p}-banChanG${ben}">
           ${this.nv.giay(p, ben, this.mau, DAI.ong)}
